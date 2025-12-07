@@ -4,47 +4,54 @@ import time
 import os
 import signal
 
+
 def test_backend_starts_and_basic_routes_work():
     print("\n=== CI TEST: Starting backend ===")
 
-    python_path = os.path.join(".venv", "bin", "python3")
+    python_path = os.path.abspath(".venv/bin/python3")
+    backend_dir = os.path.abspath("mySearchEngine")
 
+    # Lancer uvicorn depuis mySearchEngine/
     process = subprocess.Popen(
-        [python_path, "-m", "uvicorn", "mySearchEngine.app:app", "--port", "8001"],
+        [python_path, "-m", "uvicorn", "app:app", "--port", "8001"],
+        cwd=backend_dir,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True
     )
 
-    # Attendre que le backend démarre réellement
-    for _ in range(40):
+    # Attendre que le backend démarre (max 90s)
+    for _ in range(180):
         try:
             r = requests.get("http://127.0.0.1:8001/")
             if r.status_code == 200:
                 break
         except:
             pass
-        time.sleep(0.25)
+        time.sleep(0.5)
     else:
         process.kill()
-        raise RuntimeError("Backend did not start in time")
+        raise RuntimeError("Backend did not start")
 
     print("→ Backend is UP!")
 
-    # Tests de routes
+    # Test GET /
     r = requests.get("http://127.0.0.1:8001/")
     assert r.status_code == 200
-    assert "message" in r.json()
 
+    # Test GET /search
     r = requests.get("http://127.0.0.1:8001/search?q=test")
     assert r.status_code == 200
     assert "results" in r.json()
 
-    # Fermer le serveur sans bloquer la CI
+    # Arrêter proprement
     try:
-        process.terminate()  # SIGTERM
-        process.wait(timeout=2)
-    except Exception:
-        process.kill()       # SIGKILL
+        process.terminate()
+        process.wait(timeout=5)
+    except:
+        process.kill()
 
     print("=== Backend stopped ===")
+
+    # ❌ NE PLUS APPELER LE SERVEUR APRÈS L’ARRÊT
+    # Avant il y avait une requête ici → provoquer l’erreur

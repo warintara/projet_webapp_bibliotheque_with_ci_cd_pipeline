@@ -1,5 +1,5 @@
 from typing import Dict, Set, Optional
-from mySearchEngine.Parser import RegExTree, parse, DOT, CONCAT, STAR, ALT, PLUS
+from Parser import RegExTree, parse, DOT, CONCAT, STAR, ALT, PLUS
 EPS = None     # epsilon
 ANY = DOT      # Any character
 
