@@ -1,7 +1,7 @@
 # job that run the test
 run_test: # job name
     # dependencies ? : python, pip, make 
-    image: python:3.12-slim# forget ruby image, use this image instead 
+    image: python:3.12-slim # forget ruby image, use this image instead 
     before_script: # command that should run before scripts
         - apt-get upgrade
         - apt-get install -y make python3-full # install python3-full car il contient python3, pip, venv, distutils
