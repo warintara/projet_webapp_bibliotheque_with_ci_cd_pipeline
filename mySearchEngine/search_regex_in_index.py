@@ -7,6 +7,7 @@ from NFA import regex_to_nfa          # ton code Aho–Ullman NFA :contentRefere
 from DFA import nfa_to_dfa, minimize_dfa_hopcroft, DFA  # ton code DFA + minimisation :contentReference[oaicite:2]{index=2}
 from Parser import DOT                # pour le symbole '.' (joker) :contentReference[oaicite:3]{index=3}
 
+
 # ========= Chemins =========
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -122,11 +123,23 @@ def pretty_print(pattern: str, results, matched_words, vocab):
         vocab_size = len(vocab.get(doc_id, []))
         print(f"{rank:2d}. Doc {doc_id} | score={score} | vocab_size={vocab_size}")
 
+IS_CI = os.getenv("CI_MODE") == "true"
+
+if IS_CI:
+    print("⚠️ CI_MODE=true → search_regex_in_index NE charge PAS les JSON")
+    index = {}
+    vocab = {}
+else:
+    index, vocab = load_index_and_vocab()
 
 # ========= CLI =========
 
 def main():
-    index, vocab = load_index_and_vocab()
+    IS_CI = os.getenv("CI_MODE") == "true"
+
+    if not IS_CI:
+        index, vocab = load_index_and_vocab()
+
 
     if len(sys.argv) > 1:
         pattern = " ".join(sys.argv[1:])

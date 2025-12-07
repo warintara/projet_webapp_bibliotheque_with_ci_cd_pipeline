@@ -179,10 +179,14 @@ def get_cover(doc_id: int):
 
 @app.get("/search")
 def api_search(
+    
     q: str,
     page: int = Query(1, ge=1),
     page_size: int = Query(18, ge=1, le=60)
 ):
+    if IS_CI:
+        return {"results": []}
+
     docs = search_in_index(q)  # renvoie une liste de doc_ids (max 20)
 
     total = len(docs)

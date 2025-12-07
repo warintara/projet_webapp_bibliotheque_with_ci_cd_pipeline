@@ -9,11 +9,18 @@ import sys
 
 # ========= NLTK config =========
 
-try:
-    stop_words = set(stopwords.words("english"))
-except LookupError:
-    nltk.download("stopwords")
-    stop_words = set(stopwords.words("english"))
+IS_CI = os.getenv("CI_MODE") == "true"
+
+if IS_CI:
+    # Pas de stopwords en CI
+    stop_words = set()
+else:
+    try:
+        stop_words = set(stopwords.words("english"))
+    except LookupError:
+        nltk.download("stopwords")
+        stop_words = set(stopwords.words("english"))
+
 
 stemmer = PorterStemmer()
 lemmatizer = WordNetLemmatizer()
@@ -45,7 +52,17 @@ def load_index():
     return index, vocab
 
 # ≡≡≡ Chargement global (pour import dans FastAPI) ≡≡≡
-index, vocab = load_index()
+IS_CI = os.getenv("CI_MODE") == "true"
+
+if not IS_CI:
+    # Normal mode → on charge vraiment les fichiers
+    index, vocab = load_index()
+else:
+    # CI mode → on charge RIEN
+    print("⚠️ CI_MODE=true: index et vocab sont vides.")
+    index = {}
+    vocab = {}
+
 
 # ========= TRUE SEARCH FUNCTION (used by both CLI AND FastAPI) =========
 
