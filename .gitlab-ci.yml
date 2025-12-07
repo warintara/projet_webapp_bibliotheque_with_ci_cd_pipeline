@@ -22,6 +22,7 @@ run_test: # job name
 # in order to configure : go to Settings-> CI/CD -> variables
 build_image:
     variables: 
+        DOCKER_HOST: "tcp://docker:2375"
         IMAGE_NAME: warintara/webapp-pipeline-project
         IMAGE_TAG: python-webapp-1.0
         DOCKER_TLS_CERTDIR: "/cert" # need to make sure client and serveur have the same certificate, this will create certificate 
