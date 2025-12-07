@@ -10,6 +10,7 @@ run_test: # job name
         - .venv/bin/pip install -r requirements.txt
     # attributes to contigure the job
     script: # command to execute
+        - export CI_MODE=true
         - make test # in order to success this command, it will need its dependency ! 
                     # job is exucute in docker container 
                     # it run based on specifique docker image which has different tools inside container 
