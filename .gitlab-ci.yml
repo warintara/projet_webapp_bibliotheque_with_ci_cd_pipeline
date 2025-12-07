@@ -36,6 +36,7 @@ build_image:
     before_script: # remarks : we need docker in order to execute this! so this situation is called DOCKER IN DOCKER
         - docker login -u "$REGISTRY_USER" -p "$REGISTRY_PASS"  # no need to specify docker registry since we are in docker hub , but if we use something else such as aws ecs, we have to specify the resgistry 
     script:
+        - docker pull python:3.12-slim # Cette commande télécharge l’image Docker python:3.12-slim car les pulls anonymes depuis Docker Hub sont limités → donc le build échoue
         - docker build -t "$IMAGE_NAME":"$IMAGE_TAG" . # . = current directory, -t = tagging with rep. name define where to push
         - docker push "$IMAGE_NAME":"$IMAGE_TAG"
     
