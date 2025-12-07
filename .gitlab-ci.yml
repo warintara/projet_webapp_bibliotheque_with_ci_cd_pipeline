@@ -1,0 +1,18 @@
+# job that run the test
+run_test: # job name
+    # dependencies ? : python, pip, make 
+    image: python:3.12.3 # forget ruby image, use this image instead 
+    before_script: # command that should run before scripts
+        - apt-get upgrade
+        - apt-get install -y make python3-venv
+        - python3 -m venv .venv
+        - .venv/bin/pip install --upgrade pip
+        - .venv/bin/pip install -r requirements.txt
+    # attributes to contigure the job
+    script: # command to execute
+        - make test # in order to success this command, it will need its dependency ! 
+                    # job is exucute in docker container 
+                    # it run based on specifique docker image which has different tools inside container 
+                    # by defult, it uses Ruby image, which will not work bcs we need image that has dependencies 
+
+
