@@ -13,6 +13,9 @@ from search_in_index import search_in_index
 
 
 
+IS_CI = os.getenv("CI_MODE") == "true"
+
+
 
 
 app = FastAPI()
@@ -35,11 +38,20 @@ def load_json(path):
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
-index = load_json(INDEX_PATH)
-vocab = load_json(VOCAB_PATH)
-metadata = load_json(META_PATH)
-graph = load_json(GRAPH_PATH)
-centrality = load_json(CENTRALITY_PATH)
+if IS_CI:
+    print("⚠️ CI_MODE=true → backend démarre SANS charger les données JSON")
+    index = {}
+    vocab = {}
+    metadata = {}
+    graph = {}
+    centrality = {}
+else:
+
+    index = load_json(INDEX_PATH)
+    vocab = load_json(VOCAB_PATH)
+    metadata = load_json(META_PATH)
+    graph = load_json(GRAPH_PATH)
+    centrality = load_json(CENTRALITY_PATH)
 
 # ----- FastAPI app -----
 
