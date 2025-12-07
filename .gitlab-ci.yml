@@ -1,5 +1,9 @@
 # Step 1 : job that run the test
+stages:
+    - test
+    - build
 run_test: # job name
+    stage: test
     # dependencies ? : python, pip, make 
     image: python:3.12-slim # forget ruby image, use this image instead 
     before_script: # command that should run before scripts
@@ -26,7 +30,7 @@ build_image:
         DOCKER_TLS_CERTDIR: "" # need to make sure client and serveur have the same certificate, this will create certificate # Docker dind utilise TLS par défaut → mais GitLab n’a pas les certificats.
         IMAGE_NAME: warintara/webapp-pipeline-project
         IMAGE_TAG: python-webapp-1.0
-        
+    stage: build
     image: docker:24.0.6 # docker in docker 
     
     # we also need docker deamon : process that allows client to excecute commands, push pull the imgae of the registry
