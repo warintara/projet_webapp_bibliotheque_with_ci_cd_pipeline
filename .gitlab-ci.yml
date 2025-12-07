@@ -1,7 +1,8 @@
-# Step 1 : job that run the test
-stages:
+
+stages: # define order 
     - test
     - build
+# Step 1 : job that run the test
 run_test: # job name
     stage: test
     # dependencies ? : python, pip, make 
@@ -43,4 +44,11 @@ build_image:
         - docker pull python:3.12-slim # Cette commande télécharge l’image Docker python:3.12-slim car les pulls anonymes depuis Docker Hub sont limités → donc le build échoue
         - docker build -t "$IMAGE_NAME":"$IMAGE_TAG" . # . = current directory, -t = tagging with rep. name define where to push
         - docker push "$IMAGE_NAME":"$IMAGE_TAG"
-    
+
+# step 3 : deployment server : deploy docker build image to ubuntu server and run application there -> we need server
+# generate ssh key pair, upload to AWS platfrom and then all servers on AWS can be accessed via this public key
+# 1 ) ssh hey command : ssh-keygen -> recommand to name it as /.../.../.ssh/aws_key then leave the passphrase empty 
+# add new ssh key into aws with cat aws_jey.pub command (name it deployment-server-key)
+# 2 ) Go to Droplets (whats the name in AWS? ) : create ubuntu, basic plan, choose regular with ssd with the smallest ressources, and then choose the region
+# make sure that authentication has ssh key option selected 
+# leave everything else bu default and then create it 
