@@ -1,6 +1,7 @@
 from typing import Dict, Set, Optional, Iterable, Tuple, List, FrozenSet
-from Parser import DOT
-from NFA import NFA, EPS, regex_to_nfa
+from mySearchEngine.Parser import DOT
+
+from mySearchEngine.NFA import NFA, EPS, regex_to_nfa
 
 class DFA:
     def __init__(self):
