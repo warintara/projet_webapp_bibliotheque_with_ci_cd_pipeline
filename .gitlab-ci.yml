@@ -25,14 +25,14 @@ build_image:
         IMAGE_NAME: warintara/webapp-pipeline-project
         IMAGE_TAG: python-webapp-1.0
         DOCKER_TLS_CERTDIR: "/cert" # need to make sure client and serveur have the same certificate, this will create certificate 
-    image: docker:29.1.2 # docker in docker 
+    image: docker:24.0.6 # docker in docker 
     
     # we also need docker deamon : process that allows client to excecute commands, push pull the imgae of the registry
     services : # additionnal container that will start as the same time as job container so job container can use it 
-        - docker:29.1.2-dind
+        - docker:24.0.6-dind
     before_script: # remarks : we need docker in order to execute this! so this situation is called DOCKER IN DOCKER
-        - docker login -u $REGISTRY_USER -p $REGISTRY_PASS  # no need to specify docker registry since we are in docker hub , but if we use something else such as aws ecs, we have to specify the resgistry 
+        - docker login -u "$REGISTRY_USER" -p "$REGISTRY_PASS"  # no need to specify docker registry since we are in docker hub , but if we use something else such as aws ecs, we have to specify the resgistry 
     script:
-        - docker build -t $IMAGE_NAME:$IMAGE_TAG . # . = current directory, -t = tagging with rep. name define where to push
-        - docker push $IMAGE_NAME:$IMAGE_TAG
+        - docker build -t "$IMAGE_NAME":"$IMAGE_TAG" . # . = current directory, -t = tagging with rep. name define where to push
+        - docker push "$IMAGE_NAME":"$IMAGE_TAG"
     
