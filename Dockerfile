@@ -22,4 +22,5 @@ EXPOSE 8000
 
 ENV CI_MODE=true
 
-CMD ["uvicorn", "mySearchEngine.app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "-m", "uvicorn", "mySearchEngine.app:app", "--host", "0.0.0.0", "--port", "8000"]
+

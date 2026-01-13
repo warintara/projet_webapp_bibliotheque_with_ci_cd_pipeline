@@ -2,6 +2,7 @@
 stages: # define order 
     - test
     - build
+    - deploy
 # Step 1 : job that run the test
 run_test: # job name
     stage: test
@@ -52,3 +53,13 @@ build_image:
 # 2 ) Go to Droplets (whats the name in AWS? ) : create ubuntu, basic plan, choose regular with ssd with the smallest ressources, and then choose the region
 # make sure that authentication has ssh key option selected 
 # leave everything else bu default and then create it 
+
+deploy:
+  stage: deploy
+  image: python:3.10
+  needs:
+    - build_image
+  before_script:
+    - pip install ansible docker
+  script:
+    - ansible-playbook -i inventory.ini playbook.yml

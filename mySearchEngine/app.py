@@ -3,13 +3,13 @@ from fastapi.responses import Response
 import requests
 
 from fastapi.middleware.cors import CORSMiddleware
-from DFA import DFA
+from .DFA import DFA
 
 import math
 
 import json
 import os
-from search_in_index import search_in_index
+from .search_in_index import search_in_index
 
 
 
