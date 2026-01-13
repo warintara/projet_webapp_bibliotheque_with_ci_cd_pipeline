@@ -62,4 +62,6 @@ deploy:
   before_script:
     - pip install ansible docker
   script:
+    - cd ansible
     - ansible-playbook -i inventory.ini playbook.yml
+
