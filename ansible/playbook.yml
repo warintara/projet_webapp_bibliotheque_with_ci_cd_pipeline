@@ -16,7 +16,7 @@
   vars:
     registry_user: "{{ lookup('env', 'REGISTRY_USER') }}"
     registry_pass: "{{ lookup('env', 'REGISTRY_PASS') }}"
-    
+
   tasks:
 
     - name: Update apt cache
@@ -63,11 +63,13 @@
         username: "{{ registry_user }}"
         password: "{{ registry_pass }}"
 
-    - name: Pull application image from Docker Hub
+    - name: Run web application container
       docker_container:
         name: webapp
         image: warintara/webapp-pipeline-project:python-webapp-1.0
         state: started
+        recreate: yes          # CRUCIAL : Sans recreate: yes, Docker peut relancer l’ancien conteneur cassé.
         restart_policy: always
         ports:
           - "80:8000"
+
