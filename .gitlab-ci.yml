@@ -62,6 +62,8 @@ deploy:
   before_script:
     - pip install ansible docker
     - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/id_ed25519
+    - chmod 600 ~/.ssh/id_ed25519
     - ssh-keyscan -H 13.38.250.14 >> ~/.ssh/known_hosts
   script:
     - cd ansible
