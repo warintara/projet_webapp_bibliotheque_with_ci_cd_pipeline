@@ -61,6 +61,8 @@ deploy:
     - build_image
   before_script:
     - pip install ansible docker
+    - mkdir -p ~/.ssh
+    - ssh-keyscan -H 13.38.250.14 >> ~/.ssh/known_hosts
   script:
     - cd ansible
     - ansible-playbook -i inventory.ini playbook.yml
