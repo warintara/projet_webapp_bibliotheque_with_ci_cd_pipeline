@@ -16,8 +16,8 @@ def test_backend_starts_and_basic_routes_work():
     env["CI_MODE"] = "true"
 
     process = subprocess.Popen(
-        [python_path, "-m", "uvicorn", "app:app", "--port", "8001"],
-        cwd=backend_dir,
+        [python_path, "-m", "uvicorn", "mySearchEngine.app:app", "--port", "8001"],
+        cwd=os.path.abspath("."),
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         env=env,
